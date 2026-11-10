@@ -6,6 +6,8 @@ html {
   scroll-behavior: smooth;
 }
 
+
+
 @keyframes float {
   0% {
     transform: translateY(0px);
@@ -17,5 +19,24 @@ html {
 
   100% {
     transform: translateY(0px);
+  }
+} 
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* টেক-অরবিটের কাউন্টার রোটেশন যাতে আইকনগুলোর ডিরেকশন সোজা থাকে */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
