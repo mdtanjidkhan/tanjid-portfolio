@@ -1,7 +1,5 @@
-
 import {
   FaHtml5,
-  FaCss3Alt,
   FaJs,
   FaReact,
   FaNodeJs,
@@ -10,6 +8,8 @@ import {
   FaKey,
   FaLock,
   FaGlobe,
+  FaPalette,
+  FaRobot,
 } from "react-icons/fa";
 
 import {
@@ -19,48 +19,56 @@ import {
   SiMongodb,
   SiPostman,
   SiVercel,
-  SiNetlify,
+  SiStripe,
 } from "react-icons/si";
 
-import { TbBrandVscode } from "react-icons/tb";
+const ALL = ["EduManage", "StartupForge", "DevPilot AI"];
 
 export const skillCategories = [
   {
     title: "Frontend Development",
-    description: "Creating modern user interfaces",
+    description: "Creating modern, responsive user interfaces",
     skills: [
-      { name: "HTML5", icon: FaHtml5 },
-      { name: "CSS3", icon: FaCss3Alt },
-      { name: "JavaScript", icon: FaJs },
-      { name: "React", icon: FaReact },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "HTML & CSS", icon: FaHtml5, usedIn: ALL },
+      { name: "JavaScript", icon: FaJs, usedIn: ALL },
+      { name: "React", icon: FaReact, usedIn: ALL },
+      { name: "Next.js", icon: SiNextdotjs, usedIn: ALL },
+      { name: "Tailwind CSS", icon: SiTailwindcss, usedIn: ALL },
+      // One chip for both UI libraries; `note` replaces the default usage text.
+      {
+        name: "DaisyUI / HeroUI",
+        icon: FaPalette,
+        usedIn: ALL,
+        note: "DaisyUI: EduManage · HeroUI: StartupForge, DevPilot AI",
+      },
     ],
   },
   {
     title: "Backend & Database",
-    description: "Building APIs and managing data",
+    description: "Building secure APIs and managing data",
     skills: [
-      { name: "Node.js", icon: FaNodeJs },
-      { name: "Express.js", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "REST API", icon: FaGlobe },
-      { name: "JWT", icon: FaKey },
-      { name: "Better Auth", icon: FaLock },
+      { name: "Node.js", icon: FaNodeJs, usedIn: ALL },
+      { name: "Express.js", icon: SiExpress, usedIn: ALL },
+      { name: "MongoDB", icon: SiMongodb, usedIn: ALL },
+      { name: "REST API", icon: FaGlobe, usedIn: ALL },
+      { name: "JWT", icon: FaKey, usedIn: ALL },
+      { name: "Better Auth", icon: FaLock, usedIn: ALL },
     ],
   },
   {
-    title: "Tools & Deployment",
-    description: "Tools for development and delivery",
+    title: "Tools & Integrations",
+    description: "Payments, AI and delivery tools",
     skills: [
-      { name: "Git", icon: FaGitAlt },
-      { name: "GitHub", icon: FaGithub },
-      { name: "VS Code", icon: TbBrandVscode },
-      { name: "Postman", icon: SiPostman },
-      { name: "Vercel", icon: SiVercel },
-      { name: "Netlify", icon: SiNetlify },
+      { name: "Git", icon: FaGitAlt, usedIn: ALL },
+      { name: "GitHub", icon: FaGithub, usedIn: ALL },
+      { name: "Postman", icon: SiPostman, usedIn: ALL },
+      { name: "Vercel", icon: SiVercel, usedIn: ALL },
+      { name: "Stripe", icon: SiStripe, usedIn: ["StartupForge", "DevPilot AI"] },
+      // If you have SiGooglegemini in your react-icons version, you can swap this icon.
+      { name: "Gemini AI", icon: FaRobot, usedIn: ["DevPilot AI"] },
     ],
   },
 ];
 
+export const learningSkills = ["TypeScript", "MySQL"];
 

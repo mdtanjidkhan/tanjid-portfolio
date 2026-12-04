@@ -1,29 +1,37 @@
-@import "tailwindcss";
-@plugin "daisyui";
 
+
+@import "tailwindcss";
+
+/* Dark is the default theme, even before JavaScript runs */
+@plugin "daisyui" {
+  themes: dark --default, light;
+}
+
+/* Connect the next/font variables from layout.js to Tailwind */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+}
 
 html {
   scroll-behavior: smooth;
+  /* keeps section titles below the fixed navbar for direct #links */
+  scroll-padding-top: 5rem;
 }
 
-
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
 
 @keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-
+  0%,
   100% {
-    transform: translateY(0px);
-  }
-} 
-
-@keyframes float {
-  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -31,12 +39,27 @@ html {
   }
 }
 
-/* টেক-অরবিটের কাউন্টার রোটেশন যাতে আইকনগুলোর ডিরেকশন সোজা থাকে */
+/* Used by the tech orbit; Tailwind's animate-spin defines the same keyframes */
 @keyframes spin {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Respect the visitor's "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -4,7 +4,7 @@ export default function Loading() {
       {/* daisyUI Loading Spinner */}
       <span className="loading loading-dots loading-xs"></span>
       <p className="mt-4 text-sm font-medium text-base-content/70 tracking-widest animate-pulse">
-        LOADING PORTFOLIO...
+        LOADING...
       </p>
     </div>
   );

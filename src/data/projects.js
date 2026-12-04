@@ -38,18 +38,18 @@ export const projects = [
       "Project Search",
       "Stripe Premium"
     ],
-    "challenges": [
-      "Creating structured AI responses",
-      "Managing large AI outputs",
-      "Secure authentication",
-      "Building reusable dashboard components"
-    ],
-    "solutions": [
-      "Implemented structured JSON responses",
-      "Saved AI history in MongoDB",
-      "Protected routes using Better Auth and JWT",
-      "Created reusable dashboard layout"
-    ],
+   "challenges": [
+  "Getting the AI to return a consistent, structured project plan instead of free text",
+  "Generating a clear frontend and backend structure for each project idea",
+  "Handling long AI responses and keeping past plans available",
+  "Securing user accounts and plan history"
+],
+"solutions": [
+  "Prompted Gemini to return structured JSON that is parsed and rendered as separate sections (features, schema, APIs, roadmap)",
+  "Split the output into dedicated frontend and backend structure blocks (folders, pages, endpoints) so the plan is ready to build from",
+  "Saved every generated plan in MongoDB so users can reopen it from their history",
+  "Protected routes with Better Auth and JWT"
+],
     "futureImprovements": [
       "PDF Export",
       "DOCX Export",
@@ -99,15 +99,15 @@ export const projects = [
       "Admin Panel"
     ],
     "challenges": [
-      "Role-based authorization",
-      "Application workflow",
-      "Payment integration"
-    ],
-    "solutions": [
-      "Implemented RBAC",
-      "JWT protected APIs",
-      "Stripe Checkout integration"
-    ],
+  "Giving Founders, Collaborators and Admins separate dashboards and permissions",
+  "Integrating payments for premium features",
+  "Managing the application flow between founders and collaborators"
+],
+"solutions": [
+  "Implemented RBAC with role-based dashboards and JWT-protected APIs",
+  "Integrated Stripe Checkout to unlock premium access after a successful payment",
+  "Built an application workflow where collaborators apply and founders review, with status visible in the dashboard"
+],
     "futureImprovements": [
       "Real-time Chat",
       "Notifications",
@@ -157,16 +157,16 @@ export const projects = [
     "Responsive UI"
   ],
   "challenges": [
-  "Implementing Role-Based Access Control",
-  "Implementing the Forgot Password and Password Reset Flow",
-  "Integrating Frontend with Backend APIs",
-  "Managing Authentication and Authorization"
+  "Giving Admin, Teacher and Student different access to the same API",
+  "Building a secure forgot-password and password reset flow",
+  "Notifying students when new results or marks are published",
+  "Keeping sessions secure across a separate Next.js client and Express server"
 ],
 "solutions": [
-  "Implemented Role-Based Dashboards and Access Control",
-  "Developed a Password Reset Flow for Account Recovery",
-  "Separated Frontend and Backend into Independent Repositories",
-  "Integrated REST APIs with MongoDB for Data Management"
+  "Added role-based access control so each endpoint and dashboard serves only permitted roles",
+  "Implemented a token-based password reset flow so account recovery works without exposing user data",
+  "Built a notification system that alerts students as soon as a teacher publishes results or marks",
+  "Used Better Auth with JWT-protected routes between the client and server"
 ],
   "futureImprovements": [
     "Online Payment Integration with bKash",
