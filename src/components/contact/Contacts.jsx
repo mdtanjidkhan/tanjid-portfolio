@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import toast, { Toaster } from "react-hot-toast";
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import { MdSocialDistance } from 'react-icons/md';
-
+import EmailLink from "@/components/EmailLink";
 export default function Contacts() {
   const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
   // 
@@ -73,7 +73,8 @@ export default function Contacts() {
               </div>
               <div>
                 <p className="text-xs text-base-content/50 font-medium">Mail Me</p>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tanjidkhan.dev@gmail.com" className="text-sm sm:text-base font-semibold hover:text-primary transition-colors">tanjidkhan.dev@gmail.com</a>
+                {/* <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tanjidkhan.dev@gmail.com" className="text-sm sm:text-base font-semibold hover:text-primary transition-colors">tanjidkhan.dev@gmail.com</a> */}
+                <EmailLink className="text-sm text-base-content/75" />
               </div>
             </div>
             {/* WhatsApp*/}

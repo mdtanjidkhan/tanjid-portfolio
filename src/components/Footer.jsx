@@ -18,7 +18,7 @@ export default function Footer() {
           
           {/* */}
           <a 
-            href="mailto:tanjidkhan.dev@gmail.com" 
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=tanjidkhan.dev@gmail.com" 
             target="_blank" 
             rel="noopener noreferrer"
             className="p-2.5 bg-base-100 hover:bg-primary/10 text-base-content/70 hover:text-primary rounded-xl border border-base-content/5 transition-all duration-300 shadow-sm hover:-translate-y-1"
@@ -28,6 +28,8 @@ export default function Footer() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
             </svg>
           </a>
+
+         
 
           {/*  */}
           <a 
