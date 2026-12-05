@@ -1,5 +1,5 @@
 
-
+import FloatingActions from "@/components/FloatingActions";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -87,6 +87,7 @@ export default function RootLayout({ children }) {
           <Toaster position="top-center" reverseOrder={false} />
           <main className="flex-1">{children}</main>
           <Footer />
+          <FloatingActions />
         </ThemeProvider>
       </body>
     </html>

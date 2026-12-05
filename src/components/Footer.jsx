@@ -18,7 +18,7 @@ export default function Footer() {
           
           {/* */}
           <a 
-            href="https://mail.google.com/mail/?view=cm&fs=1&to=tanjidkhan.dev@gmail.com" 
+            href="mailto:tanjidkhan.dev@gmail.com" 
             target="_blank" 
             rel="noopener noreferrer"
             className="p-2.5 bg-base-100 hover:bg-primary/10 text-base-content/70 hover:text-primary rounded-xl border border-base-content/5 transition-all duration-300 shadow-sm hover:-translate-y-1"
@@ -42,7 +42,7 @@ export default function Footer() {
             </svg>
           </a>
           <a 
-            href="www.linkedin.com/in/md-tanjid-khan" 
+            href="https://www.linkedin.com/in/md-tanjid-khan" 
             target="_blank" 
             rel="noopener noreferrer"
             className="p-2.5 bg-base-100 hover:bg-blue-500/10 text-base-content/70 hover:text-blue-500 rounded-xl border border-base-content/5 transition-all duration-300 shadow-sm hover:-translate-y-1"
