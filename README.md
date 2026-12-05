@@ -1,72 +1,90 @@
-# Md. Tanjid Khan
+# Md. Tanjid Khan | Full-Stack Developer Portfolio
 
-### Full-Stack Web Developer
+A fast, responsive developer portfolio showcasing three full-stack projects I designed, built and deployed on my own.
 
-I’m a passionate Full-Stack Web Developer focused on building **modern, responsive, secure, and scalable web applications** with JavaScript, React, Next.js, Node.js, and MongoDB.
+**[Live Site](https://tanjid-portfolio-hazel.vercel.app/)** · **[Resume](https://tanjid-portfolio-hazel.vercel.app/Tanjid_MERN_Developer_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/md-tanjid-khan)**
 
-### 🌐 Portfolio
+![Portfolio preview](public/og-image.png)
 
-**Live:** https://tanjid-portfolio.netlify.app
+## About
 
-**LinkedIn:** https://www.linkedin.com/in/md-tanjid-khan
-**GitHub:** https://github.com/mdtanjidkhan
-**Email:** [tanjidkhan.dev@gmail.com](mailto:tanjidkhan.dev@gmail.com)
+I'm a Full-Stack JavaScript developer working with React, Next.js, Node.js, Express and MongoDB. This portfolio presents my projects, tech stack and the real problems I solved while building them. I'm open to full-stack roles and freelance work.
 
----
+## Featured Projects
 
-## 🛠️ Tech Stack
+| Project | What it does | Key tech | Links |
+| --- | --- | --- | --- |
+| **DevPilot AI** | AI-powered planner that turns a project idea into a full development blueprint (features, database schema, REST APIs, folder structure, roadmap and README). | Next.js, React, Tailwind CSS, HeroUI, Node.js, Express, MongoDB, Better Auth, JWT, Gemini AI, Stripe | [Live](https://devpilot-ai-eta.vercel.app/) · [Client](https://github.com/mdtanjidkhan/devpilot-ai) · [Server](https://github.com/mdtanjidkhan/devpilot-ai-server) |
+| **StartupForge** | Collaboration platform where founders publish opportunities and developers apply and track their applications. Role-based dashboards and Stripe premium. | Next.js, Tailwind CSS, Node.js, Express, MongoDB, Better Auth, JWT, Stripe | [Live](https://startupforge-client-omega.vercel.app) · [Client](https://github.com/mdtanjidkhan/startupforge) · [Server](https://github.com/mdtanjidkhan/startupforge_server) |
+| **EduManage** | School management system with dashboards for admins, teachers and students: attendance, results, fees, notices and online admissions. | Next.js, React, Tailwind CSS, DaisyUI, Node.js, Express, MongoDB, Better Auth, JWT | [Live](https://edu-manage-bay.vercel.app/) · [Client](https://github.com/mdtanjidkhan/edu-manage) · [Server](https://github.com/mdtanjidkhan/edu-manage-server) |
 
-**Frontend**
-JavaScript • React.js • Next.js • HTML5 • CSS3 • Tailwind CSS
+Each project has a details page on the portfolio with key features, engineering challenges and solutions, and a future roadmap.
 
-**Backend**
-Node.js • Express.js • MongoDB • Mongoose • REST API • JWT • Better Auth
+## Portfolio Features
 
-**Tools & Platforms**
-Git • GitHub • Postman • Vercel • Netlify • VS Code
+- **Dark by default, light on demand.** The first visit always opens in dark mode; the visitor's choice is saved for next time.
+- **Responsive layout.** Designed for mobile, tablet and desktop, with a mobile drawer menu.
+- **Smooth navigation.** Smooth scrolling and an active-section highlight in the navbar.
+- **Project details pages.** Overview, features, tech stack, challenges and solutions for every project.
+- **Interactive tech stack.** Select a skill to see which projects used it.
+- **SEO ready.** Open Graph and Twitter card metadata for clean link previews on LinkedIn and WhatsApp.
+- **Accessible motion.** Animations respect the visitor's reduced-motion setting.
+- **Contact section.** Contact form, email and WhatsApp links.
 
----
+## Tech Stack
 
-## 🚀 Featured Projects
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js (App Router), React |
+| Styling | Tailwind CSS v4, daisyUI |
+| Animation | Framer Motion |
+| Theming | next-themes |
+| Icons and UI | React Icons, React Hot Toast |
+| Fonts | Inter, Plus Jakarta Sans (via `next/font`) |
+| Hosting | Vercel |
 
-### DevPilot AI
+## Getting Started
 
-AI-powered software planning platform that helps developers generate project plans, folder structures, APIs, database schemas, and documentation.
+**Requirements:** Node.js 18 or newer and npm.
 
-**Tech:** Next.js • Node.js • Express.js • MongoDB • Gemini AI
+```bash
+# 1. Clone the repository
+git clone https://github.com/mdtanjidkhan/tanjid-portfolio.git
+cd https://github.com/mdtanjidkhan/tanjid-portfolio
 
-🔗 Live Demo • GitHub
+# 2. Install dependencies
+npm install
 
-### StartupForge
+# 3. Start the development server
+npm run dev
+```
 
-A startup team-building platform where founders can create startups, find collaborators, manage applications, and work through role-based dashboards.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-**Tech:** Next.js • Node.js • MongoDB • Better Auth • Stripe
+### Other scripts
 
-🔗 Live Demo • GitHub
+```bash
+npm run build   # create a production build
+npm run start   # run the production build
+npm run lint    # check code quality
+```
 
-### IdeaVault
+## Project Structure
 
-A startup idea-sharing platform for discovering, submitting, and managing innovative business ideas.
+```text
+app/            Pages, root layout, global styles
+components/     Navbar, About, Skills, Projects, Contact, Footer
+data/           Project and skill data (projects.js, skills.js)
+public/         Images, resume PDF, Open Graph image
+```
 
-**Tech:** React • Node.js • Express.js • MongoDB • JWT
+Adding a new project only needs a new entry in `data/projects.js`; its card and details page are generated from that data.
 
-🔗 Live Demo • GitHub
+## Contact
 
----
+**Md. Tanjid Khan**
+- Email: [tanjidkhan.dev@gmail.com](mailto:tanjidkhan.dev@gmail.com)
+- LinkedIn: [md-tanjid-khan](https://www.linkedin.com/in/md-tanjid-khan)
+- GitHub: [mdtanjidkhan](https://github.com/mdtanjidkhan)
 
-## ✨ What I Build
-
-Responsive Web Applications • REST APIs • Authentication & Authorization • Role-Based Access Control • AI-Powered Features • Payment Integration • Database-Driven Applications
-
----
-
-### 📄 Resume
-
-**View Resume:** https://tanjid-portfolio.netlify.app/resume.pdf
-
----
-
-### 🤝 Let's Connect
-
-Open to **Junior / Entry-Level Full-Stack or Frontend Web Development opportunities**.
+I'm currently open to full-stack developer roles and freelance projects. Feel free to reach out.
