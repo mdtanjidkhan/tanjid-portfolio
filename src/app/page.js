@@ -6,6 +6,7 @@ import Projects from "./projects/page";
 import HeroAnimation from "@/components/heroSection/HeroAnimation";
 
 
+
 export default function Home() {
   return (
     <>
@@ -15,7 +16,8 @@ export default function Home() {
 
       <section id="home" className="relative  flex items-center py-12 md:py-20 mt-7 overflow-hidden">
         {/* ব্যাকগ্রাউন্ডে ৩ডি সোলার সিস্টেম ও স্টার অ্যানিমেশন */}
-        <HeroAnimation />
+        
+        <HeroAnimation></HeroAnimation>
 
         {/* আপনার অপরিবর্তিত মূল HeroSection কম্পোনেন্ট */}
         <div className="relative z-10 w-full">

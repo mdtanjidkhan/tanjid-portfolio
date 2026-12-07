@@ -1,10 +1,11 @@
 
-import FloatingActions from "@/components/FloatingActions";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import Footer from "@/components/Footer";
+import FloatingActions from "@/components/FloatingActions";
+import TapRipple from "@/components/TapRipple";
 import { Toaster } from "react-hot-toast";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -88,6 +89,7 @@ export default function RootLayout({ children }) {
           <main className="flex-1">{children}</main>
           <Footer />
           <FloatingActions />
+          <TapRipple />
         </ThemeProvider>
       </body>
     </html>
