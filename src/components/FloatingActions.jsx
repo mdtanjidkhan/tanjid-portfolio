@@ -10,17 +10,18 @@ const WHATSAPP_MESSAGE =
   "Hi Tanjid, I saw your portfolio and would like to talk.";
 
 // Contact buttons on the left side. To add a new button, add one object here.
+
 const contactActions = [
-  {
-    id: "whatsapp",
-    label: "Chat on WhatsApp",
-    href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      WHATSAPP_MESSAGE
-    )}`,
-    icon: FaWhatsapp,
-    className: "bg-[#25D366] text-white hover:brightness-110",
-    external: true,
-  },
+  // {
+  //   id: "whatsapp",
+  //   label: "Chat on WhatsApp",
+  //   href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  //     WHATSAPP_MESSAGE
+  //   )}`,
+  //   icon: FaWhatsapp,
+  //   className: "bg-[#25D366] text-white hover:brightness-110",
+  //   external: true,
+  // },
 
   // EMAIL: remove the two slashes from each line below and import FaEnvelope above.
   // {

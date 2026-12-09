@@ -15,11 +15,9 @@ export default function Home() {
       </section> */}
 
       <section id="home" className="relative  flex items-center py-12 md:py-20 mt-7 overflow-hidden">
-        {/* ব্যাকগ্রাউন্ডে ৩ডি সোলার সিস্টেম ও স্টার অ্যানিমেশন */}
         
         <HeroAnimation></HeroAnimation>
 
-        {/* আপনার অপরিবর্তিত মূল HeroSection কম্পোনেন্ট */}
         <div className="relative z-10 w-full">
           <HeroSection />
         </div>
@@ -28,7 +26,7 @@ export default function Home() {
           <About></About>
       </section>
       {/*  */}
-      <section id="skills" className="bg-base-100 md:py-20 mt-10">
+      <section id="skills" className="bg-base-100 md:py-5 mt-10">
          <Skills></Skills>
       </section>
       <section id="projects" className="bg-base-100">

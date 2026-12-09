@@ -3,7 +3,7 @@
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="w-full bg-base-200 text-base-content border-t border-base-content/5 py-8 mt-12 rounded-t-3xl">
+    <footer id={"site-footer"} className="w-full bg-base-200 text-base-content border-t border-base-content/5 py-8 mt-12 rounded-t-3xl">
       <div className="container mx-auto px-6 sm:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <span className="text-xl font-bold tracking-tight">

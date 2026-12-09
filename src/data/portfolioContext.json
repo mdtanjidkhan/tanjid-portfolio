@@ -1,0 +1,180 @@
+{
+  "developer": {
+    "name": "Tanjid Khan",
+    "role": "Full-Stack Web Developer (MERN & Next.js)",
+    "location": "Bangladesh",
+    "email": "tanjidkhan.dev@gmail.com",
+    "github": "https://github.com/mdtanjidkhan",
+    "availability": "Open to entry-level / junior Full-Stack, MERN, and Frontend Developer roles."
+  },
+  "skills": {
+    "frontend": [
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "DaisyUI",
+      "HeroUI",
+      "JavaScript (ES6+)",
+      "React",
+      "React Router",
+      "Redux",
+      "Next.js",
+      "Framer Motion",
+      "Figma"
+    ],
+    "backend": ["Node.js", "Express.js", "REST API", "JWT Authentication", "Better Auth"],
+    "database": ["MongoDB (Native Driver)"],
+    "tools": ["Git", "GitHub", "VS Code", "Vercel", "Netlify", "Penpot"],
+    "currently_learning": ["TypeScript","MySQL"]
+  },
+  "projects": [
+    {
+      "name": "DevPilot AI",
+      "category": "AI SaaS",
+      "status": "Completed",
+      "role": "Full Stack Developer (Solo Project)",
+      "duration": "2 Months",
+      "short_description": "AI-powered software planning platform that transforms project ideas into complete development blueprints.",
+      "description": "DevPilot AI helps developers turn software ideas into structured project plans. It generates features, user roles, database schema, REST APIs, folder structure, UI pages, development roadmap, deployment checklist, and README documentation using AI.",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "HeroUI",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Better Auth",
+        "JWT",
+        "Gemini AI"
+      ],
+      "features": [
+        "AI Software Planning",
+        "Project Blueprint Generator",
+        "Database Schema Generator",
+        "REST API Generator",
+        "Folder Structure Generator",
+        "README Generator",
+        "Project History",
+        "Dashboard Analytics",
+        "Project Search",
+        "Stripe Premium"
+      ],
+      "challenges": [
+        "Getting the AI to return a consistent, structured project plan instead of free text",
+        "Generating a clear frontend and backend structure for each project idea",
+        "Handling long AI responses and keeping past plans available",
+        "Securing user accounts and plan history"
+      ],
+      "solutions": [
+        "Prompted Gemini to return structured JSON that is parsed and rendered as separate sections (features, schema, APIs, roadmap)",
+        "Split the output into dedicated frontend and backend structure blocks (folders, pages, endpoints) so the plan is ready to build from",
+        "Saved every generated plan in MongoDB so users can reopen it from their history",
+        "Protected routes with Better Auth and JWT"
+      ],
+      "links": {
+        "live": "https://devpilot-ai-eta.vercel.app/",
+        "github_client": "https://github.com/mdtanjidkhan/devpilot-ai",
+        "github_server": "https://github.com/mdtanjidkhan/devpilot-ai-server"
+      }
+    },
+    {
+      "name": "StartupForge",
+      "category": "Team Collaboration",
+      "status": "Completed",
+      "role": "Full Stack Developer (Solo Project)",
+      "duration": "3 Weeks",
+      "short_description": "Startup collaboration platform connecting founders with talented developers and professionals.",
+      "description": "StartupForge enables founders to create startup profiles, publish opportunities, and recruit collaborators. Developers can browse startups, apply for roles, and track application status from a modern dashboard.",
+      "tech_stack": [
+        "Next.js",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Better Auth",
+        "Stripe",
+        "JWT"
+      ],
+      "features": [
+        "Role-Based Dashboard",
+        "Founder & Collaborator",
+        "Startup Management",
+        "Opportunity Management",
+        "Applications",
+        "Stripe Premium",
+        "Dashboard Charts",
+        "Search & Filter",
+        "Pagination",
+        "Admin Panel"
+      ],
+      "challenges": [
+        "Giving Founders, Collaborators and Admins separate dashboards and permissions",
+        "Integrating payments for premium features",
+        "Managing the application flow between founders and collaborators"
+      ],
+      "solutions": [
+        "Implemented RBAC with role-based dashboards and JWT-protected APIs",
+        "Integrated Stripe Checkout to unlock premium access after a successful payment",
+        "Built an application workflow where collaborators apply and founders review, with status visible in the dashboard"
+      ],
+      "links": {
+        "live": "https://startupforge-client-omega.vercel.app",
+        "github_client": "https://github.com/mdtanjidkhan/startupforge",
+        "github_server": "https://github.com/mdtanjidkhan/startupforge_server"
+      }
+    },
+    {
+      "name": "EduManage",
+      "category": "Education Management",
+      "status": "Completed",
+      "role": "Full Stack Developer (Solo Project)",
+      "short_description": "A full-stack school management system for managing students, teachers, attendance, results, fees, and academic activities.",
+      "description": "EduManage is a school management platform with role-based dashboards for administrators, teachers, and students. It streamlines academic and administrative workflows through student management, attendance tracking, marks management, class routines, fee management, notices, and online admission applications.",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "DaisyUI",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Better Auth",
+        "JWT"
+      ],
+      "features": [
+        "Role-Based Dashboards",
+        "Authentication & Authorization",
+        "Student & Teacher Management",
+        "Attendance Management",
+        "Marks & Results Management",
+        "Class Routine Management",
+        "Fee Management",
+        "Notices & Announcements",
+        "Online Admission Applications",
+        "Responsive UI"
+      ],
+      "challenges": [
+        "Giving Admin, Teacher and Student different access to the same API",
+        "Building a secure forgot-password and password reset flow",
+        "Notifying students when new results or marks are published",
+        "Keeping sessions secure across a separate Next.js client and Express server"
+      ],
+      "solutions": [
+        "Added role-based access control so each endpoint and dashboard serves only permitted roles",
+        "Implemented a token-based password reset flow so account recovery works without exposing user data",
+        "Built a notification system that alerts students as soon as a teacher publishes results or marks",
+        "Used Better Auth with JWT-protected routes between the client and server"
+      ],
+      "links": {
+        "live": "https://edu-manage-bay.vercel.app/",
+        "github_client": "https://github.com/mdtanjidkhan/edu-manage",
+        "github_server": "https://github.com/mdtanjidkhan/edu-manage-server"
+      }
+    }
+  ],
+  "engineering_style": [
+    "Prefers native MongoDB driver for direct, lightweight database queries.",
+    "Focuses on clean component structure, role-based authentication, and responsive interfaces."
+  ]
+}

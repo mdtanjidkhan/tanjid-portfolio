@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import TapRipple from "@/components/TapRipple";
 import { Toaster } from "react-hot-toast";
+import ChatWidget from "@/components/ChatWidget";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -87,9 +88,10 @@ export default function RootLayout({ children }) {
           <Navbar />
           <Toaster position="top-center" reverseOrder={false} />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Footer  />
           <FloatingActions />
           <TapRipple />
+          <ChatWidget></ChatWidget>
         </ThemeProvider>
       </body>
     </html>
