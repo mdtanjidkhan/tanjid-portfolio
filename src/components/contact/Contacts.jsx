@@ -1,16 +1,42 @@
+
 "use client";
-import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import toast, { Toaster } from "react-hot-toast";
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import { MdSocialDistance } from 'react-icons/md';
+import React from "react";
+import { useForm } from "react-hook-form";
+import toast from "react-hot-toast";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import {
+  HiOutlineMail,
+  HiOutlineUser,
+  HiOutlineLocationMarker,
+  HiOutlineChatAlt2,
+} from "react-icons/hi";
 import EmailLink from "@/components/EmailLink";
+import { HiOutlineArrowUpRight } from "react-icons/hi2";
+const SOCIAL_LINKS = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/md-tanjid-khan",
+    icon: FaLinkedinIn,
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/mdtanjidkhan",
+    icon: FaGithub,
+  },
+];
+
 export default function Contacts() {
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm();
-  // 
-  // const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm();
+
+  const messageValue = watch("message", "");
+
   const onSubmit = async (data) => {
-    console.log(data, "hello")
     try {
       const response = await fetch(process.env.NEXT_PUBLIC_WEB3FORMS_API_URL, {
         method: "POST",
@@ -20,215 +46,312 @@ export default function Contacts() {
         },
         body: JSON.stringify({
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+          subject: `New Portfolio Message from ${data.name}`,
+          from_name: "Tanjid Portfolio",
+          source: "Portfolio Contact Form",
+          page_url: typeof window !== "undefined" ? window.location.href : "",
           name: data.name,
           email: data.email,
           message: data.message,
-          phone: data.phone,
         }),
       });
 
       const result = await response.json();
-      if (result) {
-        toast.success("Thank you! Your message has been sent successfully.")
+      if (result.success) {
+        toast.success("Message sent! I'll get back to you soon.");
         reset();
       } else {
-        toast.error("Oops! Something went wrong. Please try again later.");
+        toast.error(
+          result.message || "Oops! Something went wrong. Please try again."
+        );
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast.error("Network error! Please check your internet connection and try again.");
+      toast.error(
+        "Network error! Please check your internet connection and try again."
+      );
     }
-
   };
 
   return (
-    <div className="container mx-auto px-4 md:px-8 py-16 max-w-6xl">
+    <section className="relative container mx-auto px-4 md:px-8 py-20 max-w-6xl overflow-hidden">
+      {/* Subtle Background Radial Glow */}
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
 
-      <div className="mb-12 text-center">
+      {/* Section Header */}
+      <div className="mb-14 text-center">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1 mb-3 text-xs font-semibold tracking-wider uppercase rounded-full bg-primary/10 text-primary border border-primary/20">
+          Contact
+        </span>
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
           Get In <span className="text-primary">Touch</span>
         </h2>
         <p className="text-base-content/60 text-sm sm:text-base max-w-md mx-auto mt-3 leading-relaxed">
-          Have a project in mind or want to collaborate? Feel free to drop a message!
+          Have a project in mind or want to collaborate? Feel free to drop a
+          message!
         </p>
-        <div className="w-16 h-1 bg-primary mx-auto mt-4 rounded-full"></div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8">
-
-        <div className="flex flex-col justify-between space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        {/* Left Column: Contact Info */}
+        <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
           <div>
-            <h3 className="text-2xl font-bold mb-4">Have a project in mind? Let’s talk.</h3>
-            <p className="text-base-content/70 text-base leading-relaxed">
-              I’m currently open to new career opportunities, full-stack roles, and project collaborations. If you have an idea in mind or just want to say hi, feel free to drop a message — I’ll get back to you as soon as possible!
+            <h3 className="text-2xl font-bold tracking-tight mb-3">
+              Have a project in mind? Let’s talk.
+            </h3>
+            <p className="text-base-content/70 text-sm sm:text-base leading-relaxed">
+              I’m currently open to full-stack developer roles, freelance
+              projects, and meaningful collaborations. Reach out directly or
+              send a message through the form.
             </p>
           </div>
-          <div className="space-y-4">
-            {/* email */}
-            <div className="flex items-center gap-4 bg-base-200/50 p-4 rounded-xl border border-base-content/5">
-              <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
+
+          <div className="space-y-3.5">
+            {/* Email Card */}
+            <div className="group flex items-center justify-between bg-base-200/40 hover:bg-base-200/70 p-4 rounded-2xl border border-base-content/10 hover:border-primary/35 transition-all duration-300">
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="p-3 bg-primary/10 text-primary rounded-xl group-hover:scale-105 transition-transform">
+                  <HiOutlineMail className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] uppercase tracking-wider text-base-content/50 font-semibold">
+                    Email
+                  </p>
+                  <EmailLink className="text-sm sm:text-base font-semibold text-base-content/90 hover:text-primary transition-colors truncate block" />
+                </div>
               </div>
-              <div>
-                <p className="text-xs text-base-content/50 font-medium">Mail Me</p>
-                {/* <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tanjidkhan.dev@gmail.com" className="text-sm sm:text-base font-semibold hover:text-primary transition-colors">tanjidkhan.dev@gmail.com</a> */}
-                <EmailLink className="text-sm text-base-content/75" />
-              </div>
-            </div>
-            {/* WhatsApp*/}
-            <div className="flex items-center gap-4 bg-base-200/50 p-4 rounded-xl border border-base-content/5">
-              <div className="p-3 bg-green-500/10 text-green-500 rounded-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className="w-6 h-6">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.636-1.023-5.115-2.884-6.978C16.53 1.899 14.053.87 11.417.87c-5.442 0-9.865 4.42-9.868 9.865-.001 1.649.499 3.255 1.447 4.845l-.993 3.623 3.712-.974zm12.357-5.321c-.329-.165-1.948-.962-2.247-1.071-.3-.11-.518-.165-.736.165-.218.33-.842 1.071-1.032 1.291-.19.22-.38.247-.709.083-.329-.165-1.389-.512-2.646-1.633-.977-.872-1.637-1.95-1.829-2.28-.192-.33-.02-.509.145-.672.149-.147.33-.385.495-.578.165-.193.22-.33.329-.55.11-.22.055-.413-.028-.578-.083-.165-.736-1.774-1.009-2.434-.266-.64-.539-.554-.736-.564-.19-.01-.408-.011-.626-.011-.218 0-.573.082-.873.413-.3.33-1.144 1.118-1.144 2.724 0 1.607 1.17 3.161 1.334 3.382.165.222 2.302 3.515 5.576 4.922.779.336 1.387.537 1.86.688.783.249 1.497.214 2.06.131.628-.092 1.948-.797 2.222-1.567.273-.769.273-1.43.192-1.567-.081-.138-.293-.22-.622-.385z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-base-content/50 font-medium">Chat on WhatsApp</p>
-                <a
-                  href="https://wa.me/01831562894"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm sm:text-base font-semibold hover:text-green-500 transition-colors"
-                >
-                  +880 1831562894
-                </a>
-              </div>
+              <HiOutlineArrowUpRight className="w-4 h-4 text-base-content/30 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </div>
 
-            {/*  */}
-            <div className="flex items-center gap-4 bg-base-200/50 p-4 rounded-xl border border-base-content/5">
-              <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs text-base-content/50 font-medium">Location</p>
-                <p className="text-sm sm:text-base font-semibold">Sirajganj, Bangladesh</p>
-              </div>
-            </div>
-            {/*  */}
-             
-             <div className="flex items-center gap-4 bg-base-200/50 p-4 rounded-xl border border-base-content/5">
-              <div className="p-3 bg-primary/10 text-primary rounded-xl">
-                <MdSocialDistance className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="text-xs text-base-content/50 font-medium">Follow Me</p>
-                 <a
-              href="https://www.linkedin.com/in/md-tanjid-khan"
-               target="_blank"
-               rel="noopener noreferrer"
-                 className="text-sm sm:text-base font-semibold hover:text-green-500 transition-colors"
-                                 >
-                       Linkedin  <span className="text-base-content/50 "> | </span>  Github 
-                </a>
-                <a
-               href="https://github.com/mdtanjidkhan"
-               target="_blank"
+            {/* WhatsApp Card */}
+            <a
+              href="https://wa.me/8801831562894"
+              target="_blank"
               rel="noopener noreferrer"
-               className="text-sm sm:text-base font-semibold hover:text-green-500 transition-colors "
-               >
-               
-              </a>
+              className="group flex items-center justify-between bg-base-200/40 hover:bg-base-200/70 p-4 rounded-2xl border border-base-content/10 hover:border-emerald-500/35 transition-all duration-300"
+            >
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-emerald-500/10 text-emerald-500 rounded-xl group-hover:scale-105 transition-transform">
+                  <FaWhatsapp className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-base-content/50 font-semibold">
+                    WhatsApp
+                  </p>
+                  <p className="text-sm sm:text-base font-semibold group-hover:text-emerald-400 transition-colors">
+                    +880 1831562894
+                  </p>
+                </div>
+              </div>
+              <HiOutlineArrowUpRight className="w-4 h-4 text-base-content/30 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+            </a>
+
+            {/* Location Card */}
+            <div className="flex items-center gap-4 bg-base-200/40 p-4 rounded-2xl border border-base-content/10">
+              <div className="p-3 bg-primary/10 text-primary rounded-xl">
+                <HiOutlineLocationMarker className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-wider text-base-content/50 font-semibold">
+                  Location
+                </p>
+                <p className="text-sm sm:text-base font-semibold">
+                  Sirajganj, Bangladesh
+                </p>
               </div>
             </div>
 
-
-
+            {/* Social Profiles Card */}
+            <div className="flex items-center justify-between bg-base-200/40 p-4 rounded-2xl border border-base-content/10">
+              <div>
+                <p className="text-[11px] uppercase tracking-wider text-base-content/50 font-semibold">
+                  Profiles
+                </p>
+                <p className="text-sm font-semibold mt-0.5">Connect Online</p>
+              </div>
+              <div className="flex items-center gap-2.5">
+                {SOCIAL_LINKS.map(({ name, href, icon: Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    title={name}
+                    className="p-2.5 rounded-xl bg-base-100/90 border border-base-content/10 text-base-content/80 hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 shadow-sm transition-all"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/*  */}
-        <div className="bg-base-200/40 backdrop-blur-md border border-base-content/10 p-6 sm:p-8 rounded-3xl shadow-xl">
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-            {/* name input */}
-            <div className="form-control w-full">
-              <label className="label"><span className="label-text font-semibold">Your Name</span></label>
-              <input
-                type="text"
-                placeholder="John Doe"
-                className={`input input-bordered w-full bg-base-100 rounded-xl focus:outline-primary ${errors.name ? 'border-error' : ''}`}
-                {...register("name", { required: "Name is required" })}
+        {/* Right Column: Premium Glass Form Card */}
+        <div className="lg:col-span-7 relative flex">
+          {/* Ambient Outer Glow */}
+          <div className="absolute -inset-0.5 bg-gradient-to-br from-primary/25 via-transparent to-secondary/25 rounded-3xl blur-xl opacity-70 pointer-events-none" />
 
-              />
-              {errors.name && <span className="text-error text-xs mt-1">{errors.name.message}</span>}
+          <div className="relative w-full flex flex-col justify-between bg-base-200/55 backdrop-blur-xl border border-base-content/10 ring-1 ring-white/5 p-6 sm:p-9 rounded-3xl shadow-2xl overflow-hidden">
+            {/* Top Subtle Shimmer Border */}
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+
+            {/* Card Header + Live Availability Pill */}
+            <div className="flex flex-wrap items-start justify-between gap-3 mb-7">
+              <div>
+                <h4 className="text-xl font-bold tracking-tight">
+                  Send a Direct Message
+                </h4>
+                <p className="text-xs sm:text-sm text-base-content/60 mt-1">
+                  Fill out the form below — typical response time is under 24h.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                Open to Work
+              </span>
             </div>
 
-            {/* email */}
-            <div className="form-control w-full">
-              <label className="label"><span className="label-text font-semibold">Your Email</span></label>
-              <input
-                type="email"
-                placeholder="john@example.com"
-                className={`input input-bordered w-full bg-base-100 rounded-xl focus:outline-primary ${errors.email ? 'border-error' : ''}`}
-                {...register("email", {
-                  required: "Email is required",
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: "Invalid email address"
-                  }
-                })}
-              />
-              {errors.email && <span className="text-error text-xs mt-1">{errors.email.message}</span>}
-            </div>
-            {/*  */}
-            <div className="form-control w-full">
-              <label className="label"><span className="label-text font-semibold">Your Phone Number</span></label>
-              <input
-                type="tel"
-                placeholder="Enter your phone number"
-                className={`input input-bordered w-full bg-base-100 rounded-xl focus:outline-primary ${errors.phone ? 'border-error' : ''}`}
-                {...register("phone",
-                  {
-                    pattern: {
-                      value: /^[0-9-+]{11,14}$/,
-                      message: "Please enter a valid phone number"
-                    }
-                  })}
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              {/* Name & Email Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Name */}
+                <div className="form-control w-full">
+                  <label className="label pb-1.5 pt-0">
+                    <span className="label-text text-xs font-semibold uppercase tracking-wider text-base-content/70">
+                      Your Name <span className="text-primary">*</span>
+                    </span>
+                  </label>
+                  <div className="relative group">
+                    <HiOutlineUser className="w-5 h-5 text-base-content/40 group-focus-within:text-primary transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      placeholder="John Doe"
+                      className={`input input-bordered w-full pl-11 bg-base-100/75 border-base-content/15 rounded-xl transition-all duration-200 focus:bg-base-100 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none ${
+                        errors.name
+                          ? "border-error focus:border-error focus:ring-error/15"
+                          : ""
+                      }`}
+                      {...register("name", { required: "Name is required" })}
+                    />
+                  </div>
+                  {errors.name && (
+                    <span className="text-error text-xs mt-1.5">
+                      {errors.name.message}
+                    </span>
+                  )}
+                </div>
 
-              />
-              {errors.phone && <span className="text-error text-xs mt-1">{errors.phone.message}</span>}
-            </div>
+                {/* Email */}
+                <div className="form-control w-full">
+                  <label className="label pb-1.5 pt-0">
+                    <span className="label-text text-xs font-semibold uppercase tracking-wider text-base-content/70">
+                      Your Email <span className="text-primary">*</span>
+                    </span>
+                  </label>
+                  <div className="relative group">
+                    <HiOutlineMail className="w-5 h-5 text-base-content/40 group-focus-within:text-primary transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="email"
+                      placeholder="john@example.com"
+                      className={`input input-bordered w-full pl-11 bg-base-100/75 border-base-content/15 rounded-xl transition-all duration-200 focus:bg-base-100 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none ${
+                        errors.email
+                          ? "border-error focus:border-error focus:ring-error/15"
+                          : ""
+                      }`}
+                      {...register("email", {
+                        required: "Email is required",
+                        pattern: {
+                          value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                          message: "Invalid email address",
+                        },
+                      })}
+                    />
+                  </div>
+                  {errors.email && (
+                    <span className="text-error text-xs mt-1.5">
+                      {errors.email.message}
+                    </span>
+                  )}
+                </div>
+              </div>
 
-            {/*  */}
-            <div className="form-control w-full">
-              <label className="label"><span className="label-text font-semibold">Message</span></label>
-              <textarea
-                rows="4"
-                placeholder="Type your message here..."
-                className={`textarea textarea-bordered w-full bg-base-100 rounded-xl focus:outline-primary text-base ${errors.message ? 'border-error' : ''}`}
-                {...register("message", {
-                  required: "Message is required",
-                  minLength: { value: 10, message: "Message should be at least 10 characters long" }
-                })}
-              ></textarea>
-              {errors.message && <span className="text-error text-xs mt-1">{errors.message.message}</span>}
-            </div>
+              {/* Message */}
+              <div className="form-control w-full">
+                <div className="flex items-center justify-between pb-1.5">
+                  <label className="label p-0">
+                    <span className="label-text text-xs font-semibold uppercase tracking-wider text-base-content/70">
+                      Message <span className="text-primary">*</span>
+                    </span>
+                  </label>
+                  <span className="text-[11px] text-base-content/45 tabular-nums">
+                    {messageValue?.length || 0} / 1000
+                  </span>
+                </div>
+                <div className="relative group">
+                  <HiOutlineChatAlt2 className="w-5 h-5 text-base-content/40 group-focus-within:text-primary transition-colors absolute left-3.5 top-3.5 pointer-events-none" />
+                  <textarea
+                    rows="5"
+                    maxLength={1000}
+                    placeholder="Tell me about your project, role, or idea..."
+                    className={`textarea textarea-bordered w-full pl-11 pt-3 bg-base-100/75 border-base-content/15 rounded-xl text-sm sm:text-base leading-relaxed transition-all duration-200 focus:bg-base-100 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none ${
+                      errors.message
+                        ? "border-error focus:border-error focus:ring-error/15"
+                        : ""
+                    }`}
+                    {...register("message", {
+                      required: "Message is required",
+                      minLength: {
+                        value: 10,
+                        message:
+                          "Message should be at least 10 characters long",
+                      },
+                      maxLength: {
+                        value: 1000,
+                        message: "Message cannot exceed 1000 characters",
+                      },
+                    })}
+                  />
+                </div>
+                {errors.message && (
+                  <span className="text-error text-xs mt-1.5">
+                    {errors.message.message}
+                  </span>
+                )}
+              </div>
 
-            {/*  */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="btn btn-primary w-full rounded-xl normal-case font-bold shadow-lg gap-2 mt-2"
-            >
-              {isSubmitting ? (
-                <span className="loading loading-spinner loading-sm"></span>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                </svg>
-              )}
-              {isSubmitting ? "Sending..." : "Send Message"}
-            </button>
-          </form>
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="group btn btn-primary w-full h-12 rounded-xl normal-case text-base font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 active:scale-[0.99] transition-all duration-300 gap-2.5 mt-2"
+              >
+                {isSubmitting ? (
+                  <span className="loading loading-spinner loading-sm" />
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.2}
+                    stroke="currentColor"
+                    className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+                    />
+                  </svg>
+                )}
+                {isSubmitting ? "Sending Message..." : "Send Message"}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-
+    </section>
   );
 }
 

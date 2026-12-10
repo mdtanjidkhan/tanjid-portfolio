@@ -110,11 +110,12 @@ export default function About() {
             {/* Photo */}
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-base-300 bg-base-200 shadow-xl transition-transform duration-300 md:group-hover:-translate-y-1">
               <Image
-                src="/tanjid-about.webp"
+                src="/tanjid-about.png"
                 alt="Md. Tanjid Khan working on his laptop"
                 fill
                 sizes="(min-width: 1024px) 340px, 72vw"
                 className="object-cover"
+                loading="eager"
               />
             </div>
           </motion.div>
